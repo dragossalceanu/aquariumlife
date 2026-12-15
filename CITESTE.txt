@@ -1,0 +1,28 @@
+AquariumLife - site refăcut (decembrie 2026)
+
+CE CONȚINE
+  39 pagini .html (același conținut, același nume de fișiere ca la site-ul vechi)
+  _css/site.css        stilurile noi (înlocuiește aql.css și celelalte css-uri)
+  _js/site.js          scriptul nou, fără jQuery (înlocuiește tot folderul _js vechi)
+  formmail.php         formularul de contact, rescris (compatibil PHP 8)
+  LISTA_IMAGINI_FOLOSITE.txt   toate imaginile cerute de pagini (pentru verificare)
+
+CUM SE INSTALEAZĂ
+  1. Fă un backup complet al site-ului actual (fișiere).
+  2. Urcă fișierele din arhivă în rădăcina site-ului, peste cele vechi.
+     NU șterge și NU modifica folderul _images.
+  3. După ce ai verificat că merge, poți șterge din hosting fișierele vechi:
+     _css/aql.css, drept_autor.css, ui.totop.css, jquery.lightbox-0.5.css
+     tot ce e în _js/ în afară de site.js
+     Templates/ și _blank_page.html (dacă mai există)
+
+DE VERIFICAT DUPĂ INSTALARE
+  - Contact: adresa și telefonul din contact.html sunt cele din fișierul primit
+    (Strada Xxxxxxx, 07XX XXX XXX). Pune datele reale.
+  - Contact: trimite un mesaj de test. În formmail.php, variabila $FROM trebuie să fie
+    o adresă existentă pe domeniul site-ului (acum: noreply@aquariumlife.ro).
+    Dacă mesajul nu ajunge, hostingul blochează funcția mail(); cere SMTP sau
+    folosește un serviciu extern (ex. Formspree).
+  - Google Analytics: în index.html (și în celelalte pagini) codul GA4 este comentat.
+    Pune ID-ul tău G-XXXXXXXXXX și scoate comentariile.
+  - Linkurile externe din bara laterală (acvariidevis.ro, JBL) nu au fost verificate.
