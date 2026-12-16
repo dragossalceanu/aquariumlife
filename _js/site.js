@@ -475,7 +475,8 @@
 				firstBad.focus();
 				return;
 			}
-			if (!window.fetch || !window.FormData) return;   // fără fetch: POST clasic
+			// Trimitere prin Web3Forms (răspuns JSON). Fără fetch/FormData: POST clasic către action.
+			if (!window.fetch || !window.FormData) return;
 			e.preventDefault();
 			var btn = $('trimite');
 			btn.disabled = true;
@@ -485,8 +486,8 @@
 				body: new FormData(form),
 				headers: { 'Accept': 'application/json' }
 			}).then(function (r) { return r.json(); }).then(function (j) {
-				if (j && j.ok) { resetForm(); done(); }
-				else throw new Error((j && j.error) || 'Eroare');
+				if (j && j.success) { resetForm(); done(); }
+				else throw new Error((j && j.message) || 'Eroare');
 			}).catch(function () {
 				if (status) {
 					status.className = 'form-status err';
