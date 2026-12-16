@@ -495,7 +495,7 @@
 			}
 			getIp().then(function (ip) {
 				var fd = new FormData(form);
-				if (ip) fd.set('IP', ip);
+				if (ip) fd.set('message', (fd.get('message') || '') + '\n\nAdresa IP: ' + ip);
 				return fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
 			}).then(function (r) { return r.json(); }).then(function (j) {
 				if (j && (j.success || j.ok)) { resetForm(); done(); }
