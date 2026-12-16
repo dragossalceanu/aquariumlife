@@ -481,12 +481,24 @@
 			var btn = $('trimite');
 			btn.disabled = true;
 			if (status) { status.className = 'form-status'; status.textContent = 'Se trimite...'; }
-			fetch(form.action, {
-				method: 'POST',
-				body: new FormData(form),
-				headers: { 'Accept': 'application/json' }
+			// IP-ul vizitatorului (ca în formmail.php original), cerut unui serviciu gratuit; dacă nu răspunde în 2,5 s, se trimite fără el.
+			function getIp() {
+				return new Promise(function (resolve) {
+					var done = false;
+					function fin(v) { if (!done) { done = true; resolve(v); } }
+					setTimeout(function () { fin(''); }, 2500);
+					try {
+						fetch('https://api.ipify.org?format=json').then(function (r) { return r.json(); })
+							.then(function (j) { fin((j && j.ip) || ''); }, function () { fin(''); });
+					} catch (err) { fin(''); }
+				});
+			}
+			getIp().then(function (ip) {
+				var fd = new FormData(form);
+				if (ip) fd.set('IP', ip);
+				return fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
 			}).then(function (r) { return r.json(); }).then(function (j) {
-				if (j && j.success) { resetForm(); done(); }
+				if (j && (j.success || j.ok)) { resetForm(); done(); }
 				else throw new Error((j && j.message) || 'Eroare');
 			}).catch(function () {
 				if (status) {
