@@ -481,21 +481,25 @@
 			var btn = $('trimite');
 			btn.disabled = true;
 			if (status) { status.className = 'form-status'; status.textContent = 'Se trimite...'; }
-			// IP-ul vizitatorului (ca în formmail.php original), cerut unui serviciu gratuit; dacă nu răspunde în 2,5 s, se trimite fără el.
-			function getIp() {
+			// IP-ul și locația aproximativă a vizitatorului, cerute unui serviciu gratuit (ipwho.is); dacă nu răspunde în 3 s, se trimite fără ele.
+			function getGeo() {
 				return new Promise(function (resolve) {
-					var done = false;
-					function fin(v) { if (!done) { done = true; resolve(v); } }
-					setTimeout(function () { fin(''); }, 2500);
+					var finished = false;
+					function fin(v) { if (!finished) { finished = true; resolve(v); } }
+					setTimeout(function () { fin(null); }, 3000);
 					try {
-						fetch('https://api.ipify.org?format=json').then(function (r) { return r.json(); })
-							.then(function (j) { fin((j && j.ip) || ''); }, function () { fin(''); });
-					} catch (err) { fin(''); }
+						fetch('https://ipwho.is/').then(function (r) { return r.json(); })
+							.then(function (j) { fin(j && j.success !== false && j.ip ? j : null); }, function () { fin(null); });
+					} catch (err) { fin(null); }
 				});
 			}
-			getIp().then(function (ip) {
+			getGeo().then(function (g) {
 				var fd = new FormData(form);
-				if (ip) fd.set('message', (fd.get('message') || '') + '\n\nAdresa IP: ' + ip);
+				if (g) {
+					fd.set('IP', g.ip);
+					var loc = [g.city, g.region, g.country].filter(Boolean).join(', ');
+					if (loc) fd.set('Locatie', loc);
+				}
 				return fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
 			}).then(function (r) { return r.json(); }).then(function (j) {
 				if (j && (j.success || j.ok)) { resetForm(); done(); }
