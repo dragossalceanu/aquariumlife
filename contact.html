@@ -120,7 +120,10 @@
 					</div>
 					<p>Pentru informații suplimentare, comenzi, comentarii sau sugestii ne puteți contacta telefonic sau prin email, completând formularul de mai jos.</p>
 					<p>Vă mulțumim!</p>
-					<form id="formMail" name="formMail" method="post" action="formmail.php" novalidate>
+					<form id="formMail" name="formMail" method="post" action="https://api.web3forms.com/submit" novalidate>
+						<input type="hidden" name="access_key" value="28a5445f-f62f-4ff0-af37-3af3e90ccbef">
+						<input type="hidden" name="subject" value="AquariumLife - mesaj nou de pe site">
+						<input type="hidden" name="from_name" value="AquariumLife">
 						<p class="field">
 							<label for="name">Numele și prenumele dumneavoastră</label>
 							<input class="form-field" type="text" id="name" name="name" maxlength="50" autocomplete="name" placeholder="numele și prenumele dumneavoastră">
@@ -147,7 +150,7 @@
 							<span class="err" id="message_min_err" hidden>Numărul minim de caractere este 10.</span>
 							<span class="counter" id="message_counter" aria-live="polite">0/400 | 0 cuvinte.</span>
 						</p>
-						<div class="hp" aria-hidden="true"><label>Nu completați <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+						<div class="hp" aria-hidden="true"><label>Nu completați <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
 						<p><button type="submit" id="trimite">Trimite</button> <button type="button" id="reset">Reset</button></p>
 						<p id="form-status" class="form-status" role="status" aria-live="polite"></p>
 					</form>
